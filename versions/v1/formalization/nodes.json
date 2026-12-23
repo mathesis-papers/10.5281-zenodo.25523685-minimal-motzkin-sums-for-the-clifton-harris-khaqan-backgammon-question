@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:clifton-harris-khaqan-backgammon-motzkin:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "170da3d98edaaff7b8bdc7f5654d0c286d0973b7",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/170da3d98edaaff7b8bdc7f5654d0c286d0973b7/D5/S3/Combinatorics/Parking/BackgammonMotzkinPaths.lean#L701"
+      },
+      "lineage": "collected:clifton-harris-khaqan-backgammon-motzkin:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "clifton-harris-khaqan-backgammon-motzkin",
+      "scope": "in_scope",
+      "statement": "For integers $n\\ge k\\ge0$, let $F(n,k)$ count preference lists in $[n]^n$\nwith backgammon outcome $(1,\\ldots,k,n,n-1,\\ldots,k+1)$, allowing either block\nto be empty. Let $M_j$ count length-$j$ walks from height zero to zero with\nsteps $0,1,-1$ staying nonnegative. Put $C_0=1$ and\n$C_{i+1}=\\sum_{a=0}^i C_a C_{i-a}$ (Catalan numbers). Define\n\\begin{equation}\n Q_0(T)=1,\\qquad Q_{k+1}(T)=T^2Q_k(T)-T\\sum_{i=0}^k C_iQ_{k-i}(T).\n\\end{equation}\nWriting $[T^j]$ for coefficient extraction, we have\n\\begin{equation}\n F(n,k)=\\sum_{j=0}^{2k}([T^j]Q_k(T)) M_{n-k+j}.\n\\end{equation}\nFor $k>0$ precisely the degrees $1,\\ldots,2k$ occur, with signs $(-1)^j$.\nFor fixed $k$, any finitely supported family of real numbers $(a_j)_{j\\in\\mathbb Z}$\nsatisfying $F(n,k)=\\sum_j a_j M_{n-k+j}$ for all sufficiently large $n$\nhas $\\sum_j a_jT^j=Q_k(T)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Minimal Motzkin sums for the Clifton–Harris–Khaqan backgammon question",
+      "toolchain": null,
+      "version": 1,
+      "work": "clifton-harris-khaqan-backgammon-motzkin"
+    }
+  ]
+}

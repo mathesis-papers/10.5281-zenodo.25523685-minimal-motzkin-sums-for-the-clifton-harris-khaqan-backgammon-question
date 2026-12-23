@@ -1,0 +1,23 @@
+{
+  "id": "clifton-harris-khaqan-backgammon-motzkin",
+  "revision": 1,
+  "problem_ids": [
+    "clifton-harris-khaqan-backgammon-motzkin"
+  ],
+  "topic": "Question 5.2 on increasing-prefix backgammon outcomes and Motzkin numbers",
+  "title": "Minimal Motzkin sums for the Clifton–Harris–Khaqan backgammon question",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We sharpen the affirmative answers of Levinstein and of Codex and Zakharov to Question 5.2 of Clifton, Harris and Khaqan (arXiv:2611.29890v1, §5, p. 27). For fixed k > 0 the backgammon outcome 1,…,k,n,…,k+1 requires exactly 2k shifts in any finite real constant-coefficient linear combination of Motzkin numbers, even for identities valid only for sufficiently large n. A Catalan recurrence gives their alternating coefficients.",
+  "summary": "The Lean declaration increasingPrefix_count_eq_signed_motzkin proves the signed sum for 0 ≤ k ≤ n. Written arguments establish the Catalan series identity, strict alternation and uniqueness. Finite comparisons cover parking through n = 7 and path weights through n = 24.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/170da3d98edaaff7b8bdc7f5654d0c286d0973b7/D5/S3/Combinatorics/Parking/BackgammonMotzkinPaths.lean#L701"
+}

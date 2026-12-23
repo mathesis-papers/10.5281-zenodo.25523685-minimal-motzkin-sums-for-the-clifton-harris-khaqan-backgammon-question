@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Minimal Motzkin sums for the Clifton–Harris–Khaqan backgammon question"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-22"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/clifton-harris-khaqan-backgammon-motzkin?version=1"
+doi: "10.5281/zenodo.25523686"
+license: "CC-BY-4.0"

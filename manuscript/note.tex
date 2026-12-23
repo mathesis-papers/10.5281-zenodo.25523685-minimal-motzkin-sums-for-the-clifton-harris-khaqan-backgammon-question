@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Minimal Motzkin sums for the Clifton--Harris--Khaqan backgammon question},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Enumerative combinatorics; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Minimal Motzkin sums for the Clifton--Harris--Khaqan backgammon question\\[3pt]
+\large A refinement of the formulas of Levinstein and of Codex and Zakharov}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We sharpen the affirmative answers of Levinstein \cite[Theorem~1, 26 November 2026]{lev}
+and Codex and Zakharov \cite[pp.~1--2, 27 November 2026]{cz} to Question~5.2 of
+Clifton, Harris and Khaqan \cite[\S5, p.~27, arXiv:2611.29890v1]{chk}
+by deriving a recurrence for the coefficients of the shifted Motzkin numbers.
+For a fixed initial block $1,\ldots,k$ with $k>0$ followed by the remaining cars
+in decreasing order, the count requires exactly $2k$ shifts.
+Their coefficients alternate in sign and are unique among finite linear combinations
+with constant coefficients, even for identities valid only for sufficiently large street lengths.
+\end{abstract}
+
+\section{The question and the shortest sum}
+In backgammon parking \cite[\S1.2]{chk}, cars $1,\ldots,n$ arrive in order.
+Each takes its preferred spot in $[n]=\{1,\ldots,n\}$ and sends any previous
+occupant to the leftmost vacancy. The outcome $\mathcal O_B$ lists the cars in
+spot order. Clifton, Harris and Khaqan ask \cite[Question~5.2, p.~27]{chk}
+\begin{quote}
+\small
+\textquotedblleft For fixed $k\in\mathbb N$, can
+$|\mathcal O_B^{-1}(12\cdots(k-1)(k)(n)(n-1)\cdots(k+2)(k+1))|$
+for $n>k$ be expressed as a sum involving Motzkin numbers whose indices depend on $n$?\textquotedblright
+\end{quote}
+Levinstein \cite[Theorem~1 and p.~3]{lev} gives a Catalan triangle sum of
+Motzkin convolutions and reduces it to shifts from $n-k+1$ to $n+k$.
+Codex and Zakharov \cite[pp.~1--2]{cz} select marked spots and reduce a
+polynomial in the Motzkin series. We show why none of the shifts in
+Levinstein's range can be dropped.
+
+\begin{theorem}\label{main}
+For integers $n\ge k\ge0$, let $F(n,k)$ count preference lists in $[n]^n$
+with backgammon outcome $(1,\ldots,k,n,n-1,\ldots,k+1)$, allowing either block
+to be empty. Let $M_j$ count length-$j$ walks from height zero to zero with
+steps $0,1,-1$ staying nonnegative. Put $C_0=1$ and
+$C_{i+1}=\sum_{a=0}^i C_a C_{i-a}$ (Catalan numbers). Define
+\begin{equation}\label{q}
+ Q_0(T)=1,\qquad Q_{k+1}(T)=T^2Q_k(T)-T\sum_{i=0}^k C_iQ_{k-i}(T).
+\end{equation}
+Writing $[T^j]$ for coefficient extraction, we have
+\begin{equation}\label{sum}
+ F(n,k)=\sum_{j=0}^{2k}([T^j]Q_k(T)) M_{n-k+j}.
+\end{equation}
+For $k>0$ precisely the degrees $1,\ldots,2k$ occur, with signs $(-1)^j$.
+For fixed $k$, any finitely supported family of real numbers $(a_j)_{j\in\mathbb Z}$
+satisfying $F(n,k)=\sum_j a_j M_{n-k+j}$ for all sufficiently large $n$
+has $\sum_j a_jT^j=Q_k(T)$.
+\end{theorem}
+
+\section{A recurrence from the first collision}
+We derive \eqref{sum} by keeping track of the longest initial segment
+of distinct preferences. Call its length the rank of a word.
+The following insertion rule is Levinstein's car-$1$ reduction
+\cite[Lemma~2]{lev}. Increase every label and preference by one and insert a
+new first car. To obtain the old outcome shifted right with car~1 in spot~1,
+a word of rank $r$ admits one extension of each rank $1,\ldots,r+1$.
+
+Indeed, a later car preferring spot~1 would keep car~1 out of it forever,
+since an occupied spot never becomes vacant. Thus one can recover the
+smaller word by deleting the first preference and subtracting one from the
+others. If car~1 prefers spot~1 it stays there, giving rank $r+1$.
+Otherwise the first collision must displace car~1, since it fills spot~1
+permanently. It must occur at one of the first $r$ later arrivals, before
+any repetition among their preferences. Choosing the shifted preference of
+the $j$th such arrival gives exactly this collision and rank $j$. Until then
+the later cars park directly, and from that instant the board outside spot~1
+agrees with the smaller process. This also proves the converse.
+
+Write $w_k(r)$ for the number of extensions after $k$ insertions. Then
+\[
+ w_0(r)=1,\qquad w_{k+1}(r)=\sum_{s=1}^{r+1}w_k(s).
+\]
+We need the effect of one extra unit of rank. For $C(z)=\sum_{i\ge0}C_i z^i$,
+the identity $zC^2=C-1$ gives
+$1+z\sum_{s=1}^{r+1}C^{s+1}=C^{r+1}$ by telescoping. Thus
+$\sum_{k\ge0}w_k(r)z^k=C(z)^{r+1}$, since the recursion determines each
+degree from the preceding degree for all ranks at once. Multiplying by $C$ gives
+\begin{equation}\label{shift}
+ w_k(r+1)=\sum_{i=0}^k C_iw_{k-i}(r).
+\end{equation}
+
+For a Motzkin path $P$ let $r(P)$ count arrivals at zero, including horizontal
+steps at zero. Clifton, Harris and Khaqan \cite[proof of Theorem~1.8,
+Claims~1 and~2, pp.~18--19]{chk} show that reverse-outcome lists of each
+rank are equinumerous with paths of that rank and length. At length zero
+both sides have one object of rank zero. Thus for suffix length $m\ge0$,
+\begin{equation}\label{weight}
+ B_k(m):=F(m+k,k)=\sum_{P\text{ of length }m}w_k(r(P)).
+\end{equation}
+Apply the first-return decomposition of \cite[Lemma~3.18, (5)]{chk} to paths
+of length $m+2$. Removing a first horizontal step decreases the rank by one.
+Otherwise the path is $UADB$, with up-step $U$, matching down-step $D$,
+interior path $A$ translated up one unit, and remainder $B$. Joining $A$ and
+$B$ gives a path of length $m$. Conversely, each cut at zero in a path of
+rank $r$ gives such a pair. There are $r+1$ cuts including the start, with
+the unique vertex counted once for the empty path. As the cut moves from
+left to right, $1+r(B)$ runs from $r+1$ down to $1$.
+
+By \eqref{shift} the horizontal case contributes a Catalan convolution.
+The cuts contribute exactly the insertion sum for $w_{k+1}$. Hence
+\[
+ B_k(m+2)=\sum_{i=0}^k C_i B_{k-i}(m+1)+B_{k+1}(m).
+\]
+Since $B_0(m)=M_m$, solving for $B_{k+1}$ and taking $T$ to shift $m$
+forward by one proves \eqref{sum} by induction.
+
+\newpage
+\section{Why every shift is necessary}
+Put $R_k(T)=Q_k(-T)$. In \eqref{q} the subtraction becomes addition,
+so all coefficients of $R_k$ are nonnegative. We have $R_1=T+T^2$.
+If $R_k$ has positive coefficients precisely in degrees $1$ through $2k$
+for $k\ge1$, then $T^2R_k$ and $TR_k$ together cover degrees $2$ through
+$2k+2$, and $TC_kR_0$ supplies degree one. The remaining summands have
+degrees between $1$ and $2k+1$ by induction. Hence
+$(-1)^j[T^j]Q_k(T)>0$ throughout $1\le j\le 2k$.
+
+Any two distinct finite shift formulas would, on subtraction and reindexing
+at the smallest remaining shift, give $\sum_{i=0}^d b_i M_{s+i}=0$ for all
+large $s$, with $b_d\ne0$. Then multiplying $M(x)=\sum_{s\ge0}M_s x^s$
+by $\sum_{i=0}^d b_i x^{d-i}$ gives a polynomial, making $M(x)$ rational.
+Yet the same first-return decomposition gives $M=1+xM+x^2M^2$, so
+\[
+ (1-x-2x^2 M)^2=(1+x)(1-3x).
+\]
+A rational square cannot have a simple zero at $1/3$. This proves uniqueness
+and completes the proof of Theorem~\ref{main}.
+
+\paragraph{Examples.}
+$Q_0=1$, $Q_1=T^2-T$ and $Q_2=T^4-2T^3+T^2-T$ recover
+\cite[Theorem~1.8 and Corollaries~1.9--1.10]{chk}.
+At $n=k$, \eqref{weight} gives $w_k(0)=C_k$, in agreement with
+\cite[Theorem~1.6]{chk} for $k>0$. For $n\ge3$ we recover the formula
+of \cite[p.~3]{lev} and \cite[p.~2]{cz}
+\[
+ F(n,3)=M_{n+3}-3M_{n+2}+3M_{n+1}-3M_n+2M_{n-1}-2M_{n-2}.
+\]
+All six terms are necessary even if finitely many initial values are ignored.
+He \cite[abstract]{he} also states a formula for general $k$, in powers of
+$M(x)-1$ multiplied by $M(x)$.
+
+\paragraph{Mathematical verification.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/170da3d98edaaff7b8bdc7f5654d0c286d0973b7/D5/S3/Combinatorics/Parking/BackgammonReverseWeights.lean}{\texttt{BackgammonReverseWeights.lean}},
+\path{outcomeWeight_shift} gives insertion for arbitrary natural-valued
+rank weights. In \href{https://github.com/the-omega-institute/trureturing/blob/170da3d98edaaff7b8bdc7f5654d0c286d0973b7/D5/S3/Combinatorics/Parking/BackgammonMotzkinPaths.lean\#L701}{\texttt{BackgammonMotzkinPaths.lean}},
+\path{increasingPrefix_count_eq_motzkin} gives \eqref{weight} and
+\path{increasingPrefix_count_eq_signed_motzkin} proves \eqref{sum} for $k\le n$
+with integer coefficients listed in ascending degree.
+\path{signedCoefficients_shape} gives the length, leading coefficient and
+constant term for $k>0$. The power series argument and the proofs of strict
+alternation and uniqueness are written proofs. The accompanying program
+compares parking counts through $n=7$ and path counts through $n=24$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{chk} A. Clifton, P. E. Harris and M. Khaqan,
+\emph{Parking Functions inspired by board games}, 23 November 2026.
+\href{https://arxiv.org/pdf/2611.29890v1}{arXiv:2611.29890v1}.
+\bibitem{lev} S. Levinstein, \emph{Exact Motzkin-Power Enumeration of Backgammon
+Parking Outcomes: Resolution of Clifton--Harris--Khaqan Question 5.2},
+26 November 2026. \href{https://doi.org/10.5281/zenodo.24564921}{doi:10.5281/zenodo.24564921}.
+\bibitem{cz} Codex and F. Zakharov, \emph{A Motzkin sum for every increasing prefix
+followed by a decreasing parking outcome}, 27 November 2026.
+\href{https://isitsolved.com/journal/2611.00139/a-motzkin-sum-for-every-increasing-prefix-followed}{iis:2611.00139}.
+\bibitem{he} Z. He, \emph{Vacancy histories in Monopoly and backgammon parking},
+30 November 2026. \href{https://api.datacite.org/dois/10.5281/zenodo.24668540}{DataCite abstract, doi:10.5281/zenodo.24668540}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
